@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Song</title>
+
+<!-- These tags let Canva's Embed show this page as a player.
+     Replace YOUR-SITE.netlify.app with your real address after hosting. -->
+<link rel="alternate" type="application/json+oembed"
+      href="https://YOUR-SITE.netlify.app/oembed.json" title="Our Song">
+<meta property="og:title" content="Our Song">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://YOUR-SITE.netlify.app/preview.png">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="Our Song">
+<meta name="twitter:image" content="https://YOUR-SITE.netlify.app/preview.png">
+<meta name="twitter:player" content="https://YOUR-SITE.netlify.app/">
+<meta name="twitter:player:width" content="300">
+<meta name="twitter:player:height" content="300">
+
+<style>
+  html, body {
+    margin: 0; height: 100%;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { width: min(92vw, 92vh); aspect-ratio: 1; position: relative; }
+
+  /* The record: pressed-flower clear vinyl */
+  .disc {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: url("record.webp") center / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgba(40,48,34,.28));
+    animation: spin 6s linear infinite;
+    animation-play-state: paused;
+  }
+  .playing .disc { animation-play-state: running; }
+
+  /* play / pause button */
+  button {
+    position: absolute; inset: 40%; border: 0; border-radius: 50%;
+    background: #55654A; cursor: pointer;
+    box-shadow: 0 0 0 3px #F1ECDF, 0 0 0 4.5px #B0925F, 0 3px 10px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s, opacity .3s;
+  }
+  button:hover { transform: scale(1.06); }
+  button svg { width: 40%; height: 40%; fill: #F7F4EA; }
+  .playing button { opacity: 0; }
+  .playing:hover button { opacity: .9; }
+  .icon-pause { display: none; }
+  .playing .icon-play { display: none; }
+  .playing .icon-pause { display: block; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap" id="w">
+    <div class="disc"></div>
+    <button id="b" aria-label="Play our song">
+      <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+    </button>
+  </div>
+
+  <audio id="a" src="song.mp3" preload="none" loop></audio>
+
+<script>
+  // ?song=other.mp3 lets you reuse the same page for another song
+  const a = document.getElementById('a'), w = document.getElementById('w');
+  const q = new URLSearchParams(location.search).get('song');
+  if (q) a.src = q;
+  function toggle() {
+    if (a.paused) { a.play().catch(() => {}); } else { a.pause(); }
+  }
+  document.getElementById('b').addEventListener('click', toggle);
+  document.querySelector('.disc').addEventListener('click', toggle);
+  a.addEventListener('play',  () => w.classList.add('playing'));
+  a.addEventListener('pause', () => w.classList.remove('playing'));
+</script>
+</body>
+</html>
