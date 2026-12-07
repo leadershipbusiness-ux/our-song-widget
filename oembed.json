@@ -5,6 +5,6 @@
   "provider_name": "Our Song",
   "width": 300,
   "height": 300,
-  "thumbnail_url": "https://YOUR-SITE.netlify.app/preview.png",
-  "html": "<iframe src=\"https://YOUR-SITE.netlify.app/\" width=\"300\" height=\"300\" frameborder=\"0\" allow=\"autoplay\" style=\"border:0;background:transparent\"></iframe>"
+  "thumbnail_url": "https://our-song-widget.vercel.app/preview.png",
+  "html": "<iframe src=\"https://our-song-widget.vercel.app/\" width=\"300\" height=\"300\" frameborder=\"0\" allow=\"autoplay\" style=\"border:0;background:transparent\"></iframe>"
 }
